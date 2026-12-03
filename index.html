@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>MOAD SPAM CONTROL</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111827;--line:#253148;--muted:#91a0b8;--text:#f4f7ff;--accent:#8b5cf6;--cyan:#22d3ee;--good:#34d399}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#25204c 0,transparent 40%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:22px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;font-weight:900;color:white;font-size:19px;box-shadow:0 8px 30px #8b5cf644}.brand h1{font-size:17px;margin:0;letter-spacing:1px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.status{border:1px solid #225b4c;background:#0d2a25;color:#6ee7b7;padding:7px 11px;border-radius:30px;font-size:12px}
+.hero{padding:24px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#171d32,#111827);margin-bottom:18px}.hero h2{margin:0 0 8px;font-size:23px}.hero p{color:var(--muted);margin:0;line-height:1.8;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{background:#111827dd;border:1px solid var(--line);border-radius:20px;padding:19px}.panel h3{margin:0 0 5px;font-size:17px}.sub{margin:0 0 18px;color:var(--muted);font-size:12px}.platform{display:flex;align-items:center;gap:12px;margin-bottom:14px}.ico{width:42px;height:42px;border-radius:13px;background:#24203c;display:grid;place-items:center;font-size:20px}.platform small{display:block;color:var(--muted);margin-top:3px}
+label{display:block;font-size:12px;color:#c4cde0;margin:13px 0 7px}input,select,textarea{width:100%;background:#0b1220;border:1px solid #2b3850;color:white;border-radius:11px;padding:12px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:78px;resize:vertical}.btn{border:0;border-radius:11px;padding:11px 15px;color:white;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(100deg,#7c3aed,#4f46e5)}.btn.secondary{background:#202b40;border:1px solid #34435e}.btn:active{transform:scale(.98)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.note{font-size:11px;line-height:1.8;color:var(--muted);margin-top:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#0b1220;border:1px solid var(--line);border-radius:14px;padding:13px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}.log{margin-top:16px}.logrow{padding:11px 0;border-bottom:1px solid #263147;font-size:12px;color:#cbd5e1;display:flex;justify-content:space-between;gap:10px}.tag{color:#6ee7b7}.footer{text-align:center;color:#64748b;font-size:11px;margin-top:25px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.hero h2{font-size:20px}.wrap{padding:16px 12px 35px}.panel{padding:16px}.top{align-items:flex-start}.status{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">M</div><div><h1>MOAD SPAM CONTROL</h1><p>لوحة تحكم واختبار التفاعلات</p></div></div><span class="status">● النظام جاهز</span></header>
+<section class="hero"><h2>مرحبا بيك 👋</h2><p>لوحة موحّدة لإدارة تجارب الرسائل ومتابعة سجلاتها. اختبر إعداداتك محلياً قبل ربط أي خدمة رسمية، وبموافقة أصحاب الحسابات والقنوات.</p></section>
+<div class="grid">
+<section class="panel">
+<div class="platform"><div class="ico">♪</div><div><h3>TikTok</h3><small>إعداد تجربة محتوى محلية</small></div></div>
+<label for="tt-target">اسم الحساب / وصف التجربة</label><input id="tt-target" placeholder="@username أو اسم الاختبار">
+<label for="tt-message">نص الرسالة التجريبية</label><textarea id="tt-message" placeholder="اكتب رسالة للاختبار المحلي..."></textarea>
+<label for="tt-count">عدد مرات المحاكاة</label><select id="tt-count"><option>1</option><option>3</option><option>5</option></select>
+<div class="actions"><button class="btn" onclick="simulate('TikTok')">تشغيل الاختبار</button><button class="btn secondary" onclick="clearForm('tt')">مسح</button></div>
+<p class="note">هذا القسم يحاكي الإرسال داخل الصفحة فقط؛ لا يتصل بتيك توك ولا يرسل رسائل أو تعليقات لحسابات حقيقية.</p>
+</section>
+<section class="panel">
+<div class="platform"><div class="ico">◉</div><div><h3>Discord</h3><small>إعداد تجربة قناة محلية</small></div></div>
+<label for="dc-target">اسم السيرفر / القناة التجريبية</label><input id="dc-target" placeholder="اسم القناة أو الاختبار">
+<label for="dc-message">نص الرسالة التجريبية</label><textarea id="dc-message" placeholder="اكتب رسالة للاختبار المحلي..."></textarea>
+<label for="dc-count">عدد مرات المحاكاة</label><select id="dc-count"><option>1</option><option>3</option><option>5</option></select>
+<div class="actions"><button class="btn" onclick="simulate('Discord')">تشغيل الاختبار</button><button class="btn secondary" onclick="clearForm('dc')">مسح</button></div>
+<p class="note">لا يوجد تسجيل دخول أو توكن بوت هنا. المحاكاة محلية فقط ولا ترسل رسائل إلى مستخدمين أو سيرفرات.</p>
+</section>
+</div>
+<section class="panel log">
+<h3>📊 إحصائيات الاختبارات</h3><p class="sub">ملخص النشاط على هذا الجهاز</p>
+<div class="stats"><div class="stat"><b id="total">0</b><span>عمليات اختبار</span></div><div class="stat"><b id="tt-total">0</b><span>TikTok</span></div><div class="stat"><b id="dc-total">0</b><span>Discord</span></div></div>
+<div class="actions"><button class="btn secondary" onclick="clearLogs()">مسح السجل</button></div>
+<div id="logs"><p class="note">مافيش عمليات لحد الآن.</p></div>
+</section>
+<p class="footer">MOAD SPAM CONTROL · واجهة تجريبية · لا تحفظ بيانات تسجيل الدخول</p>
+</div>
+<script>
+let counts={TikTok:0,Discord:0},logs=[];
+function simulate(platform){
+ const prefix=platform==='TikTok'?'tt':'dc';
+ const target=document.getElementById(prefix+'-target').value.trim();
+ const message=document.getElementById(prefix+'-message').value.trim();
+ const amount=Number(document.getElementById(prefix+'-count').value);
+ if(!target||!message){alert('اكتب اسم التجربة والرسالة أولاً.');return}
+ counts[platform]+=amount;
+ logs.unshift({platform,target,message,amount,time:new Date().toLocaleString('ar')});
+ render();
+ alert('اكتملت المحاكاة محلياً: '+amount+' عملية. لم يتم إرسال أي شيء إلى منصة خارجية.');
+}
+function render(){
+ document.getElementById('total').textContent=counts.TikTok+counts.Discord;
+ document.getElementById('tt-total').textContent=counts.TikTok;
+ document.getElementById('dc-total').textContent=counts.Discord;
+ document.getElementById('logs').innerHTML=logs.length?logs.map(x=>'<div class="logrow"><span><b>'+escapeHtml(x.platform)+'</b> · '+escapeHtml(x.target)+' · '+x.amount+' تكرار<br><span style="color:#8290a8">'+escapeHtml(x.message.slice(0,65))+' · '+escapeHtml(x.time)+'</span></span><span class="tag">محاكاة</span></div>').join(''):'<p class="note">مافيش عمليات لحد الآن.</p>';
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function clearForm(p){document.getElementById(p+'-target').value='';document.getElementById(p+'-message').value=''}
+function clearLogs(){counts={TikTok:0,Discord:0};logs=[];render()}
+</script>
+</body></html>
