@@ -18,15 +18,14 @@ label{display:block;font-size:12px;color:#c4cde0;margin:13px 0 7px}input,select,
 <body>
 <div class="wrap">
 <header class="top"><div class="brand"><div class="logo">M</div><div><h1>MOAD SPAM CONTROL</h1><p>لوحة تحكم واختبار التفاعلات</p></div></div><span class="status">● النظام جاهز</span></header>
-<section class="hero"><h2>مرحبا بيك 👋</h2><p>لوحة موحّدة لإدارة تجارب الرسائل ومتابعة سجلاتها. اختبر إعداداتك محلياً قبل ربط أي خدمة رسمية، وبموافقة أصحاب الحسابات والقنوات.</p></section>
+<section class="hero"><h2>مرحبا بيك 👋</h2><p>لوحة لإعداد رسائل الاختبار وفتح حسابات المنصات. الإرسال يتم يدوياً من حسابك وبموافقة الطرف الآخر.</p></section>
 <div class="grid">
 <section class="panel">
-<div class="platform"><div class="ico">♪</div><div><h3>TikTok</h3><small>إعداد تجربة محتوى محلية</small></div></div>
-<label for="tt-target">اسم الحساب / وصف التجربة</label><input id="tt-target" placeholder="@username أو اسم الاختبار">
-<label for="tt-message">نص الرسالة التجريبية</label><textarea id="tt-message" placeholder="اكتب رسالة للاختبار المحلي..."></textarea>
-<label for="tt-count">عدد مرات المحاكاة</label><select id="tt-count"><option>1</option><option>3</option><option>5</option></select>
-<div class="actions"><button class="btn" onclick="simulate('TikTok')">تشغيل الاختبار</button><button class="btn secondary" onclick="clearForm('tt')">مسح</button></div>
-<p class="note">هذا القسم يحاكي الإرسال داخل الصفحة فقط؛ لا يتصل بتيك توك ولا يرسل رسائل أو تعليقات لحسابات حقيقية.</p>
+<div class="platform"><div class="ico">♪</div><div><h3>TikTok</h3><small>تجهيز رسالة من حسابك</small></div></div>
+<label for="tt-target">اسم المستخدم المستهدف</label><input id="tt-target" placeholder="@username" autocomplete="off" autocapitalize="none">
+<label for="tt-message">نص الرسالة</label><textarea id="tt-message" placeholder="اكتب رسالتك هنا..."></textarea>
+<div class="actions"><button class="btn" onclick="openTikTokProfile()">فتح حساب TikTok</button><button class="btn secondary" onclick="copyTikTokMessage()">نسخ الرسالة</button><button class="btn secondary" onclick="clearForm('tt')">مسح</button></div>
+<p class="note">اكتب اسم المستخدم وافتح حسابه في TikTok، ثم اختر مراسلة إذا كانت متاحة لحسابك. انسخ الرسالة والصقها داخل المحادثة. الموقع لا يطلب كلمة مرورك ولا يرسل تلقائياً.</p>
 </section>
 <section class="panel">
 <div class="platform"><div class="ico">◉</div><div><h3>Discord</h3><small>إعداد تجربة قناة محلية</small></div></div>
@@ -47,6 +46,30 @@ label{display:block;font-size:12px;color:#c4cde0;margin:13px 0 7px}input,select,
 </div>
 <script>
 let counts={TikTok:0,Discord:0},logs=[];
+function getTikTokUsername(){
+ let value=document.getElementById('tt-target').value.trim().replace(/^@/,'');
+ if(!value){alert('اكتب اسم مستخدم TikTok أولاً.');return null}
+ if(!/^[A-Za-z0-9._]{2,24}$/.test(value)){alert('تأكد من اسم المستخدم. استخدم الحروف والأرقام والنقطة والشرطة السفلية فقط.');return null}
+ return value;
+}
+function openTikTokProfile(){
+ const username=getTikTokUsername();
+ if(!username)return;
+ window.open('https://www.tiktok.com/@'+encodeURIComponent(username),'_blank','noopener');
+}
+async function copyTikTokMessage(){
+ const message=document.getElementById('tt-message').value.trim();
+ if(!message){alert('اكتب الرسالة أولاً.');return}
+ try{
+  await navigator.clipboard.writeText(message);
+  alert('تم نسخ الرسالة. افتح محادثة TikTok والصقها.');
+ }catch(e){
+  const field=document.getElementById('tt-message');
+  field.focus();field.select();
+  try{document.execCommand('copy');alert('تم نسخ الرسالة. افتح محادثة TikTok والصقها.')}
+  catch(err){alert('تعذر النسخ تلقائياً؛ اضغط مطولاً على النص واختر نسخ.')}
+ }
+}
 function simulate(platform){
  const prefix=platform==='TikTok'?'tt':'dc';
  const target=document.getElementById(prefix+'-target').value.trim();
